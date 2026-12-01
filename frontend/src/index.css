@@ -2,28 +2,18 @@
 
 @layer base {
   :root {
-    --bg-primary: #07111F;
-    --bg-card: #0D1B2D;
-    --border-card: #1D334B;
-    --text-primary: #F8FAFC;
-    --text-muted: #A7B2C5;
-    --accent-orange: #FF9D00;
-    --accent-yellow: #FFC928;
-  }
-
-  .light {
-    --bg-primary: #F4F7FC;
-    --bg-card: #FFFFFF;
-    --border-card: #E2E8F0;
-    --text-primary: #0F172A;
-    --text-muted: #64748B;
-    --accent-orange: #FF9D00;
-    --accent-yellow: #EAB308;
+    --bg-primary: #f6f4f0;
+    --bg-card: #efe9df;
+    --border-card: rgba(23, 20, 18, 0.12);
+    --text-primary: #171412;
+    --text-muted: #77716e;
+    --accent-orange: #ff4829;
+    --accent-yellow: #ff4829;
   }
 
   html {
     scroll-behavior: smooth;
-    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Figtree', 'Inter', system-ui, -apple-system, sans-serif;
   }
 
   body {
@@ -33,7 +23,7 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-family: 'Inter', 'Figtree', sans-serif;
   }
 
   .font-handwriting {
@@ -65,14 +55,14 @@
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #07111F;
+  background: #f6f4f0;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1D334B;
+  background: rgba(23, 20, 18, 0.2);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #FF9D00;
+  background: #ff4829;
 }
 
 /* Subtle Glowing Utility Accents */
