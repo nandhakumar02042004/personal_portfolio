@@ -1,11 +1,22 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Download, Menu, X, ArrowUpRight } from 'lucide-react';
+import { Download, Menu, X, ArrowUpRight, Mail } from 'lucide-react';
+import { GithubIcon, LinkedinIcon } from '../ui/Icons';
 import { profileData } from '../../data/profile';
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [bouncingItem, setBouncingItem] = useState(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setVisible(window.scrollY > 80);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const navLinks = [
     { label: 'Home', href: '#home' },
@@ -38,30 +49,44 @@ export default function Navbar() {
 
   return (
     <motion.header
-      initial={{ y: -20, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5 }}
-      className="fixed top-0 left-0 right-0 w-full z-50 border-b border-[#171412]/10 backdrop-blur-xl bg-[#f6f4f0]/90 transition-all duration-300"
+      initial={false}
+      animate={visible ? { y: 0, opacity: 1 } : { y: -100, opacity: 0 }}
+      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+      style={{ pointerEvents: visible ? 'auto' : 'none' }}
+      className="fixed top-0 left-0 right-0 w-full z-50 border-b border-[#171412]/10 backdrop-blur-xl bg-[#f6f4f0]/90 transition-colors duration-300"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-        {/* Brand Logo */}
-        <a
-          href="#home"
-          onClick={(e) => handleNavClick(e, '#home', 'logo')}
-          className="text-xl sm:text-2xl font-black tracking-tight flex items-center group cursor-pointer text-[#171412]"
-        >
-          <motion.span
-            className="inline-block"
-            animate={bouncingItem === 'logo' ? { y: [0, -5, 2, 0] } : {}}
-            whileHover={{ y: -2, scale: 1.02 }}
-            whileTap={{ y: 1, scale: 0.98 }}
-            onAnimationComplete={() => {
-              if (bouncingItem === 'logo') setBouncingItem(null);
-            }}
+        {/* Left Social Icons (GitHub, LinkedIn, Email) */}
+        <div className="flex items-center gap-2.5">
+          <a
+            href={profileData.github}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+            title="GitHub"
+            className="w-9 h-9 rounded-full border border-[#171412]/15 bg-[#efe9df] text-[#171412] hover:bg-[#ff4829] hover:text-white hover:border-[#ff4829] flex items-center justify-center transition-all"
           >
-            Nandhakumar<span className="text-[#ff4829]">.</span>
-          </motion.span>
-        </a>
+            <GithubIcon className="w-4 h-4" />
+          </a>
+          <a
+            href={profileData.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+            title="LinkedIn"
+            className="w-9 h-9 rounded-full border border-[#171412]/15 bg-[#efe9df] text-[#171412] hover:bg-[#ff4829] hover:text-white hover:border-[#ff4829] flex items-center justify-center transition-all"
+          >
+            <LinkedinIcon className="w-4 h-4" />
+          </a>
+          <a
+            href={`mailto:${profileData.email}`}
+            aria-label="Email"
+            title="Email"
+            className="w-9 h-9 rounded-full border border-[#171412]/15 bg-[#efe9df] text-[#171412] hover:bg-[#ff4829] hover:text-white hover:border-[#ff4829] flex items-center justify-center transition-all"
+          >
+            <Mail size={16} />
+          </a>
+        </div>
 
         {/* Desktop Navigation Links */}
         <nav className="hidden md:flex items-center gap-7 lg:gap-9 text-sm font-medium">
