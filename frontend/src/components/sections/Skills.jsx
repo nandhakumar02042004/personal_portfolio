@@ -56,33 +56,16 @@ export default function Skills() {
   return (
     <section id="skills" className="pt-20 pb-16 sm:pt-24 sm:pb-20 scroll-mt-20 relative overflow-hidden bg-[#f6f4f0] text-[#171412] border-t border-[#171412]/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* TOP CHAPTER BAR */}
-        <div className="flex items-center gap-3 mb-6 text-left">
-          <div className="flex items-center gap-2 font-mono text-xs tracking-[0.22em] uppercase">
-            <span className="text-[#171412] font-semibold">≡ Chapter 03</span>
-            <span className="text-[#171412]/30">•</span>
-            <span className="text-[#ff4829] font-bold">The Digital Arsenal</span>
-          </div>
-          <div className="flex-1 h-[1px] bg-[#171412]/12 ml-2" />
-        </div>
-
         {/* SECTION HEADER */}
         <div className="mb-10 text-left">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            <SpotlightHeading className="font-black text-4xl sm:text-6xl md:text-7xl uppercase tracking-tight text-[#171412] leading-none">
-              TOOLS OF THE <span className="text-[#ff4829]">TRADE</span>
-            </SpotlightHeading>
-          </motion.div>
+          <SpotlightHeading className="font-black text-4xl sm:text-6xl md:text-7xl uppercase tracking-tight text-[#171412] leading-none">
+            TOOLS OF THE <span className="text-[#ff4829]">TRADE</span>
+          </SpotlightHeading>
 
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, amount: 0.2 }}
             transition={{ duration: 0.5, delay: 0.1 }}
             className="flex items-center gap-2.5 mt-3.5 text-xs sm:text-sm text-[#77716e] font-normal"
           >
@@ -101,7 +84,7 @@ export default function Skills() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, amount: 0.15 }}
             transition={{ duration: 0.55 }}
             onClick={() => setSelectedCard('core')}
             onMouseEnter={() => setHoveredCard('core')}
@@ -139,9 +122,13 @@ export default function Skills() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5 mt-6">
-                {coreStack.map((tech) => (
-                  <div
+                {coreStack.map((tech, idx) => (
+                  <motion.div
                     key={tech.name}
+                    initial={{ opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: false, amount: 0.15 }}
+                    transition={{ duration: 0.35, delay: idx * 0.04 }}
                     className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-[#f6f4f0] border border-[#171412]/10 hover:border-[#ff4829] transition-all duration-200 group cursor-default"
                   >
                     <div className="w-6 h-6 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-200">
@@ -150,7 +137,7 @@ export default function Skills() {
                     <span className="text-sm font-semibold text-[#171412] tracking-wide truncate">
                       {tech.name}
                     </span>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </div>
@@ -162,7 +149,7 @@ export default function Skills() {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: false, amount: 0.15 }}
               transition={{ duration: 0.5, delay: 0.1 }}
               onClick={() => setSelectedCard('frontend')}
               onMouseEnter={() => setHoveredCard('frontend')}
@@ -199,9 +186,13 @@ export default function Skills() {
               </div>
 
               <div className="flex flex-wrap gap-2.5 sm:gap-3 mt-4">
-                {frontendSkills.map((tech) => (
-                  <div
+                {frontendSkills.map((tech, idx) => (
+                  <motion.div
                     key={tech.name}
+                    initial={{ opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: false, amount: 0.15 }}
+                    transition={{ duration: 0.35, delay: idx * 0.04 }}
                     className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#f6f4f0] border border-[#171412]/10 hover:border-[#ff4829] transition-all duration-200 group cursor-default"
                   >
                     <div className="w-5 h-5 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-200">
@@ -210,7 +201,7 @@ export default function Skills() {
                     <span className="text-xs sm:text-sm font-semibold text-[#171412]">
                       {tech.name}
                     </span>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </motion.div>
@@ -219,7 +210,7 @@ export default function Skills() {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: false, amount: 0.15 }}
               transition={{ duration: 0.5, delay: 0.15 }}
               onClick={() => setSelectedCard('backend')}
               onMouseEnter={() => setHoveredCard('backend')}
@@ -255,9 +246,13 @@ export default function Skills() {
               </div>
 
               <div className="flex flex-wrap gap-2.5 sm:gap-3 mt-4">
-                {backendSkills.map((tech) => (
-                  <div
+                {backendSkills.map((tech, idx) => (
+                  <motion.div
                     key={tech.name}
+                    initial={{ opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: false, amount: 0.15 }}
+                    transition={{ duration: 0.35, delay: idx * 0.04 }}
                     className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#f6f4f0] border border-[#171412]/10 hover:border-[#ff4829] transition-all duration-200 group cursor-default"
                   >
                     <div className="w-5 h-5 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-200">
@@ -266,7 +261,7 @@ export default function Skills() {
                     <span className="text-xs sm:text-sm font-semibold text-[#171412]">
                       {tech.name}
                     </span>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </motion.div>
@@ -275,7 +270,7 @@ export default function Skills() {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: false, amount: 0.15 }}
               transition={{ duration: 0.5, delay: 0.2 }}
               onClick={() => setSelectedCard('workflow')}
               onMouseEnter={() => setHoveredCard('workflow')}
@@ -312,9 +307,13 @@ export default function Skills() {
               </div>
 
               <div className="flex flex-wrap gap-2.5 sm:gap-3 mt-4">
-                {workflowSkills.map((tech) => (
-                  <div
+                {workflowSkills.map((tech, idx) => (
+                  <motion.div
                     key={tech.name}
+                    initial={{ opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: false, amount: 0.15 }}
+                    transition={{ duration: 0.35, delay: idx * 0.03 }}
                     className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#f6f4f0] border border-[#171412]/10 hover:border-[#ff4829] transition-all duration-200 group cursor-default"
                   >
                     <div className="w-5 h-5 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-200">
@@ -323,7 +322,7 @@ export default function Skills() {
                     <span className="text-xs sm:text-sm font-semibold text-[#171412]">
                       {tech.name}
                     </span>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </motion.div>
@@ -334,7 +333,7 @@ export default function Skills() {
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false, amount: 0.15 }}
           transition={{ duration: 0.5, delay: 0.25 }}
           onClick={() => setSelectedCard('exploring')}
           onMouseEnter={() => setHoveredCard('exploring')}

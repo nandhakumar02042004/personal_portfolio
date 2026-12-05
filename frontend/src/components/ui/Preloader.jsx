@@ -68,54 +68,64 @@ export default function Preloader({ onComplete }) {
 
       {/* Kinetic Typography Container */}
       <div className="relative z-10 flex flex-col items-center justify-center w-full max-w-5xl text-center">
-        
-        {/* Big Staggered Letters: N A N D H A K U M A R */}
-        <div className="relative overflow-visible flex items-center justify-center flex-wrap">
-          <h1 className="font-netflix text-6xl sm:text-8.5xl md:text-9xl lg:text-[11rem] font-black uppercase tracking-wider leading-none select-none flex items-center justify-center">
-            {letters.map((char, index) => (
-              <motion.span
-                key={index}
-                initial={{
-                  opacity: 0,
-                  y: 45,
-                  scale: 1.35,
-                  filter: 'blur(10px)'
-                }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                  scale: 1,
-                  filter: 'blur(0px)'
-                }}
-                transition={{
-                  duration: 0.75,
-                  delay: 0.2 + index * 0.055,
-                  ease: [0.16, 1, 0.3, 1]
-                }}
-                className={`inline-block relative text-transparent bg-clip-text transition-all duration-700 ${
-                  shimmer
-                    ? 'bg-gradient-to-b from-white via-[#FFF4D6] to-[#CBD5E1] drop-shadow-[0_0_45px_rgba(255,157,0,0.6)]'
-                    : 'bg-gradient-to-b from-white via-slate-100 to-slate-400 drop-shadow-[0_0_30px_rgba(255,157,0,0.35)]'
-                }`}
-              >
-                {char}
-              </motion.span>
-            ))}
-          </h1>
+        <div className="relative inline-flex flex-col items-end">
+          {/* Big Staggered Letters: N A N D H A K U M A R */}
+          <div className="relative overflow-visible flex items-center justify-center flex-wrap">
+            <h1 className="font-netflix text-5xl sm:text-8xl md:text-9xl lg:text-[11rem] font-black uppercase tracking-wider leading-none select-none flex items-center justify-center">
+              {letters.map((char, index) => (
+                <motion.span
+                  key={index}
+                  initial={{
+                    opacity: 0,
+                    y: 45,
+                    scale: 1.35,
+                    filter: 'blur(10px)'
+                  }}
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                    filter: 'blur(0px)'
+                  }}
+                  transition={{
+                    duration: 0.75,
+                    delay: 0.2 + index * 0.055,
+                    ease: [0.16, 1, 0.3, 1]
+                  }}
+                  className={`inline-block relative text-transparent bg-clip-text transition-all duration-700 ${
+                    shimmer
+                      ? 'bg-gradient-to-b from-white via-[#FFF4D6] to-[#CBD5E1] drop-shadow-[0_0_45px_rgba(255,157,0,0.6)]'
+                      : 'bg-gradient-to-b from-white via-slate-100 to-slate-400 drop-shadow-[0_0_30px_rgba(255,157,0,0.35)]'
+                  }`}
+                >
+                  {char}
+                </motion.span>
+              ))}
+            </h1>
 
-          {/* Luminous light sweep flare across the text */}
-          <motion.div
-            initial={{ x: '-120%', opacity: 0 }}
-            animate={
-              shimmer
-                ? { x: '120%', opacity: [0, 0.8, 0] }
-                : { x: '-120%', opacity: 0 }
-            }
-            transition={{ duration: 1.2, ease: 'easeInOut' }}
-            className="absolute inset-y-0 w-32 bg-gradient-to-r from-transparent via-white/40 to-transparent pointer-events-none transform -skew-x-25 blur-sm"
-          />
+            {/* Luminous light sweep flare across the text */}
+            <motion.div
+              initial={{ x: '-120%', opacity: 0 }}
+              animate={
+                shimmer
+                  ? { x: '120%', opacity: [0, 0.8, 0] }
+                  : { x: '-120%', opacity: 0 }
+              }
+              transition={{ duration: 1.2, ease: 'easeInOut' }}
+              className="absolute inset-y-0 w-32 bg-gradient-to-r from-transparent via-white/40 to-transparent pointer-events-none transform -skew-x-25 blur-sm"
+            />
+          </div>
+
+          {/* Right-aligned PORTFOLIO subtitle directly under NANDHAKUMAR */}
+          <motion.span
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-1 sm:mt-2 font-mono text-xs sm:text-sm md:text-base tracking-[0.42em] uppercase text-[#FF9D00]"
+          >
+            Portfolio
+          </motion.span>
         </div>
-
       </div>
 
       {/* Cinematic Golden Orange Bottom Progress Line */}

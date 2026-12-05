@@ -1,9 +1,9 @@
 import React, { useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 
 /**
  * SpotlightHeading
- * Replicates the Elias Hero name spotlight-outline hover effect on any section heading.
- * Inside the cursor spotlight, the solid fill masks out and reveals crisp outlined stroke text.
+ * Scroll-animated section heading with cursor-following circular spotlight outline reveal.
  */
 export default function SpotlightHeading({
   children,
@@ -36,10 +36,14 @@ export default function SpotlightHeading({
   const outlineMask = `radial-gradient(circle ${r}px at ${pos.x}px ${pos.y}px, #000 0%, #000 68%, transparent 100%)`;
 
   return (
-    <h2
+    <motion.h2
       ref={ref}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
+      initial={{ opacity: 0, y: 26 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: false, amount: 0.25 }}
+      transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
       className={`relative inline-block cursor-default select-none ${className}`}
     >
       <span
@@ -68,6 +72,6 @@ export default function SpotlightHeading({
       >
         {outlineChildren ?? children}
       </span>
-    </h2>
+    </motion.h2>
   );
 }

@@ -11,17 +11,20 @@ export default function Experience() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16 text-left">
           <div>
-            <div className="font-mono text-xs sm:text-sm font-medium tracking-[0.22em] uppercase text-[#ff4829] mb-2">
-              ≡ Career Timeline
-            </div>
             <SpotlightHeading className="font-black text-4xl sm:text-5xl md:text-6xl uppercase tracking-tight text-[#171412]">
               WORK <span className="text-[#ff4829]">EXPERIENCE</span>
             </SpotlightHeading>
           </div>
 
-          <p className="text-xs sm:text-sm max-w-md text-[#77716e] leading-relaxed font-normal">
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="text-xs sm:text-sm max-w-md text-[#77716e] leading-relaxed font-normal"
+          >
             Professional journey building real-world web applications, production systems, and client solutions.
-          </p>
+          </motion.p>
         </div>
 
         {/* Timeline Layout */}
@@ -31,7 +34,7 @@ export default function Experience() {
               key={exp.company}
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: false, amount: 0.15 }}
               transition={{ duration: 0.5, delay: idx * 0.12 }}
               className="relative group"
             >

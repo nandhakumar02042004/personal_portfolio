@@ -50,23 +50,24 @@ export default function ContactBanner() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false, amount: 0.15 }}
           transition={{ duration: 0.7 }}
           className="rounded-3xl p-8 sm:p-10 md:p-12 border border-[#171412]/12 bg-[#efe9df] relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8 text-left"
         >
           {/* Left Side */}
           <div className="relative z-10 max-w-xl">
-            <div className="flex items-center gap-2 text-[#ff4829] text-xs sm:text-sm font-mono font-medium tracking-[0.22em] uppercase mb-2">
-              <span>≡ Episode 05</span>
-              <span className="text-[#171412]/30">•</span>
-              <span>Get in Touch</span>
-            </div>
             <SpotlightHeading className="font-black text-4xl sm:text-5xl md:text-6xl uppercase tracking-tight text-[#171412] leading-[1.02]">
               LET&apos;S BUILD SOMETHING <span className="text-[#ff4829]">GREAT TOGETHER</span>
             </SpotlightHeading>
-            <p className="text-xs sm:text-sm text-[#77716e] leading-relaxed mt-3">
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="text-xs sm:text-sm text-[#77716e] leading-relaxed mt-3"
+            >
               Open to full-time engineering roles, high-impact web development projects, and technical collaborations.
-            </p>
+            </motion.p>
           </div>
 
           {/* Right Side: CTA Buttons */}
